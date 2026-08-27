@@ -6,7 +6,9 @@ Esta wiki reúne o processo de trabalho do projeto: como e quando as coisas são
 
 ## Páginas
 
+- [Como Contribuir](Como-Contribuir) — setup local, testes, convenção de branch/commit, deploy
 - [Cadência de Releases](Cadência-de-Releases) — quando um pedido vira código em produção
+- [Glossário TISS/CBHPM](Glossário-TISS-CBHPM) — siglas e termos do domínio (CBHPM, TISS, SIGTAP, glosa, CIHA, DMED...)
 - [Roadmap de melhorias](../blob/main/ROADMAP_MELHORIAS.md) — lista viva de candidatos, priorização e calendário planejado (arquivo no repositório, não na wiki)
 
 ## Visão geral rápida
@@ -15,4 +17,4 @@ Esta wiki reúne o processo de trabalho do projeto: como e quando as coisas são
 - **Testes**: CI roda testes de integração contra um banco Supabase real via `DATABASE_URL` (ver `.github/workflows/test.yml`).
 - **Ritmo**: releases semanais, às sextas-feiras — ver [Cadência de Releases](Cadência-de-Releases) para as regras completas.
 
-> Contribuindo pela primeira vez? Comece pela página de Cadência de Releases — ela explica como um pedido nasce como candidato no roadmap, ganha prioridade, e chega em produção.
+> Contribuindo pela primeira vez? Comece pela página [Como Contribuir](Como-Contribuir) para o setup, depois [Cadência de Releases](Cadência-de-Releases) para entender como um pedido nasce como candidato no roadmap, ganha prioridade, e chega em produção.
