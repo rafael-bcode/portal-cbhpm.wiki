@@ -8,6 +8,7 @@ Esta wiki reúne o processo de trabalho do projeto: como e quando as coisas são
 
 - [Como Contribuir](Como-Contribuir) — setup local, testes, convenção de branch/commit, deploy
 - [Cadência de Releases](Cadência-de-Releases) — quando um pedido vira código em produção
+- [Validadores do Portal](Validadores) — os 4 validadores de arquivo do portal, fonte do layout de cada um e o que já foi (ou não) testado contra arquivo real
 - [Glossário TISS/CBHPM](Glossário-TISS-CBHPM) — siglas e termos do domínio (CBHPM, TISS, SIGTAP, glosa, CIHA, DMED...)
 - [Roadmap de melhorias](../blob/main/ROADMAP_MELHORIAS.md) — lista viva de candidatos, priorização e calendário planejado (arquivo no repositório, não na wiki)
 
