@@ -1,6 +1,6 @@
 # Portal CBHPM (Argus Fatura)
 
-Portal de apoio a faturamento em saúde (CBHPM, SUS, TISS, glosas, validações) — em expansão para apoio a outros profissionais de saúde (farmácia, enfermagem).
+Portal de apoio a faturamento em saúde (CBHPM, SUS, TISS, glosas, validações) — em expansão para apoio a outros profissionais de saúde (farmácia, enfermagem, nutrição clínica).
 
 Esta wiki reúne o processo de trabalho do projeto: como e quando as coisas são liberadas, e o que um novo colaborador precisa saber antes de mexer no código.
 
