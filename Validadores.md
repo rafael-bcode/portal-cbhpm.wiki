@@ -18,6 +18,29 @@ Lição repetida em mais de um validador: um PDF de layout que parece oficial po
 | CIHA | `Layout_CIHA01_2024-06.pdf` (oficial vigente, 38 campos/609 posições) | Cross-validado campo a campo contra 213 registros reais (2 arquivos) — 0 erros estruturais |
 | DMED | **Sem PDF oficial em texto extraível** (ADE Cofis nº 27/2025 só existe como imagem escaneada do Diário Oficial) | Estrutural apenas: ordem/cardinalidade dos registros, CPF/CNPJ, CNES, ordenação crescente por CPF — testado contra 1 arquivo real (ramo prestador) + 4 variantes quebradas de propósito |
 
+## Sinalização de risco de glosa estrutural (XML TISS, 18/09/2026)
+
+Camada nova no Validador de XML TISS, separada da validação estrutural contra o
+XSD oficial: cada achado é sinalizado como ⚠ **"possível risco de glosa"**,
+nunca como erro certo — sempre existe caso legítimo de exceção. Escopo
+deliberadamente restrito a **estrutura, compatibilidade e falta de informação**
+derivável do próprio XML + bases que o portal já tem — nada de tabela
+negociada/contrato prestador-operadora nem pertinência clínica (julgamento
+médico). Só ANS/TISS por ora, SUS fica de fora desta rodada.
+
+- **Consistência interna do próprio XML** (sem base externa nova): datas
+  incoerentes (execução fora do período internado, autorização posterior à
+  execução, alta anterior à admissão), duplicidade de item (mesmo código + data
+  + via de acesso), diária além dos dias entre admissão e alta, mais de um
+  profissional em grau "Cirurgião" no mesmo item, taxa de sala/centro cirúrgico
+  sem procedimento cirúrgico na guia.
+- **Grau de participação × natureza cirúrgica do procedimento**: novo endpoint
+  `POST /api/natureza-procedimento/lote` classifica cada código TUSS lançado
+  como cirúrgico/não-cirúrgico (via `mapeamento_amb_tuss` + `valores_procedimento`,
+  regra `porte_anestesico preenchido/≠'0' OU numero_auxiliares > 0`, validada
+  direto no banco de produção) e sinaliza item cirúrgico sem "Cirurgião"
+  lançado, e vice-versa.
+
 ## Ressalva aberta: DMED, ramo operadora
 
 O leiaute da Dmed tem dois ramos: **prestador** (`PSS → RPPSS → BRPPSS`) e **operadora** (`OPPAS → TOP → RTOP/DTOP → RDTOP`). Só o ramo prestador foi testado contra arquivo real até agora — o ramo operadora teve só a hierarquia conferida contra a documentação disponível, sem nenhum arquivo real pra confirmar campo a campo. Se surgir um arquivo real desse ramo, vale repetir a mesma auditoria "arquivo real vs. documentação" antes de confiar nele tanto quanto no ramo prestador.
